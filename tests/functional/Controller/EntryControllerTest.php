@@ -2210,6 +2210,7 @@ class EntryControllerTest extends WallabagTestCase
             ->find($entry1->getId());
 
         $this->assertTrue($res->isStarred());
+        $this->assertInstanceOf(\DateTime::class, $res->getStarredAt());
 
         $res = $client->getContainer()
             ->get(EntityManagerInterface::class)
@@ -2217,6 +2218,7 @@ class EntryControllerTest extends WallabagTestCase
             ->find($entry2->getId());
 
         $this->assertTrue($res->isStarred());
+        $this->assertInstanceOf(\DateTime::class, $res->getStarredAt());
 
         $crawler = $client->request('GET', '/all/list');
         $token = $crawler->filter('#form_mass_action input[name=token]')->attr('value');

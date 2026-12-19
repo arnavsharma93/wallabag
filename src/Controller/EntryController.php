@@ -131,6 +131,7 @@ class EntryController extends AbstractController
                     $entry->toggleArchive();
                 } elseif ('toggle-star' === $action) {
                     $entry->toggleStar();
+                    $entry->updateStar($entry->isStarred());
                 } elseif ('tag' === $action) {
                     foreach ($tagsToAdd as $tag) {
                         $entry->addTag($tag);
